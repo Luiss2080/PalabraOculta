@@ -10,11 +10,17 @@ export const PALABRAS = {
   Videojuegos: ['MINECRAFT', 'FORTNITE', 'TETRIS', 'ZELDA', 'PACMAN', 'DOOM', 'PORTAL', 'MARIO'],
 };
 
-export const getRandomWord = (category = null) => {
-  const categories = Object.keys(PALABRAS);
-  // Guard against an unknown/empty category (e.g. stale data, a typo, or a
-  // category removed in a future update) instead of crashing on `undefined`.
-  const selectedCategory = category && PALABRAS[category]
+// Categories sold in the shop, mapped to the unlock id that opens them.
+const CATEGORY_UNLOCKS = { Películas: 'cat_movies', Videojuegos: 'cat_games' };
+
+export const getAvailableCategories = (unlocks = []) =>
+  Object.keys(PALABRAS).filter(cat => !CATEGORY_UNLOCKS[cat] || unlocks.includes(CATEGORY_UNLOCKS[cat]));
+
+export const getRandomWord = (category = null, unlocks = []) => {
+  const categories = getAvailableCategories(unlocks);
+  // Guard against an unknown/empty category (e.g. stale data, a typo, a
+  // category removed in a future update, or one not purchased yet) instead of crashing on `undefined`.
+  const selectedCategory = category && categories.includes(category)
     ? category
     : categories[Math.floor(Math.random() * categories.length)];
   const list = PALABRAS[selectedCategory];
