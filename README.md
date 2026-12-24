@@ -27,12 +27,23 @@
 
 > Captura real de la build de producción servida en local (perfil por defecto "Jugador 1").
 
+### 📱 Más capturas
+
+Pulsa una imagen para verla en grande.
+
+| | |
+|:---:|:---:|
+| <a href="docs/screenshots/partida-en-curso.png"><img src="docs/screenshots/partida-en-curso.png" alt="Partida con letras acertadas en verde y falladas en rojo" width="420" /></a><br /><sub>Partida en curso: aciertos en verde, fallos en rojo</sub> | <a href="docs/screenshots/derrota.png"><img src="docs/screenshots/derrota.png" alt="Muñeco completo, palabra PLATANO revelada y botones de categoría" width="420" /></a><br /><sub>Fin de partida: revela la palabra y deja elegir la siguiente categoría</sub> |
+| <a href="docs/screenshots/tienda.png"><img src="docs/screenshots/tienda.png" alt="Tienda con 260 monedas y tres artículos" width="420" /></a><br /><sub>Tienda con las monedas ganadas</sub> | <a href="docs/screenshots/logros.png"><img src="docs/screenshots/logros.png" alt="Pestaña Trofeos con dos logros conseguidos y otros bloqueados" width="420" /></a><br /><sub>Trofeos: Primera Sangre e Impecable conseguidos</sub> |
+| <a href="docs/screenshots/ajustes-tema-claro.png"><img src="docs/screenshots/ajustes-tema-claro.png" alt="Ajustes de perfil, tema, acento, volumen, dificultad y contrarreloj" width="420" /></a><br /><sub>Ajustes: perfil, tema, color de acento, dificultad y contrarreloj</sub> | <a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" alt="Juego en tema oscuro en pantalla de móvil" width="200" /></a><br /><sub>Versión móvil en tema oscuro</sub> |
+
 ## ✨ Características
 
 | Característica | Detalle |
 | --- | --- |
 | Dificultades | Fácil 8 intentos, Normal 6, Difícil 4; la recompensa por victoria es de 10, 20 o 30 monedas respectivamente. |
-| Categorías | Frutas, Animales, Países y Profesiones; Películas (100 monedas) y Videojuegos (150) se desbloquean en la tienda. |
+| Categorías | Frutas, Animales, Países y Profesiones; Películas (100 monedas) y Videojuegos (150) se venden en la tienda y solo aparecen al comprarlas. |
+| Contrarreloj | Opcional desde Ajustes: 60 segundos por partida. |
 | Pistas | Revelan una letra a cambio de monedas (50 en la UI). |
 | Logros | Primera Sangre, Impecable (sin fallos), Sobreviviente (ganar con un solo intento restante) y Millonario. |
 | Rachas | Racha actual y las 5 mejores rachas guardadas. |
@@ -111,6 +122,7 @@ El workflow de CI (`.github/workflows/ci.yml`) ejecuta `npm ci`, lint, tests y b
 
 ## 🚧 Lo que todavía no existe
 
+- En el tema oscuro la horca se dibuja en un tono muy cercano al fondo y cuesta verla.
 - Sin ranking global, cuentas ni sincronización entre dispositivos; borrar los datos del navegador borra el progreso.
 - Diccionario chico (unas 7 a 9 palabras por categoría) y solo en español.
 - En la tienda hay un "Tema: Neón (Próximamente)" que aún no está disponible.
