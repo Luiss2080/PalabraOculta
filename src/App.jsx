@@ -11,7 +11,7 @@ import ShopModal from './components/modals/ShopModal';
 import ChallengeModal from './components/modals/ChallengeModal';
 import ToastNotification from './components/ToastNotification';
 import ParticlesBackground from './components/ParticlesBackground';
-import { PALABRAS } from './data/dictionary';
+import { getAvailableCategories } from './data/dictionary';
 import Confetti from 'react-confetti';
 import Tilt from 'react-parallax-tilt';
 import { Lightbulb } from 'lucide-react';
@@ -275,7 +275,7 @@ function App() {
                     <div className="cat-buttons" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
                       <button onClick={() => { playClick(); window.history.replaceState({}, '', '/'); setChallengeWord(null); startNewGame(null, null, true); }} style={{ background: 'var(--warning-color)', color: '#333' }}>🌟 Reto Diario</button>
                       <button onClick={() => { playClick(); window.history.replaceState({}, '', '/'); setChallengeWord(null); startNewGame(); }}>Aleatoria</button>
-                      {Object.keys(PALABRAS).map(cat => (
+                      {getAvailableCategories().map(cat => (
                         <button key={cat} onClick={() => { playClick(); window.history.replaceState({}, '', '/'); setChallengeWord(null); startNewGame(cat); }}>{cat}</button>
                       ))}
                       {stats.unlocks.includes('cat_movies') && <button onClick={() => { playClick(); window.history.replaceState({}, '', '/'); setChallengeWord(null); startNewGame('Películas'); }}>Películas 🎬</button>}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { getRandomWord, PALABRAS } from '../data/dictionary';
+import { getAvailableCategories, getRandomWord, PALABRAS } from '../data/dictionary';
 
 export const HINT_COST = 50;
 const TIMER_DURATION_SECONDS = 60;
@@ -86,7 +86,8 @@ export function useGameEngine(difficulty = 'normal', useTimer = false) {
       setCategory('Reto de un amigo');
     } else if (isDaily) {
       const seed = getDailySeed();
-      const catKeys = Object.keys(PALABRAS);
+      // Free categories only: the daily word must be the same for every player.
+      const catKeys = getAvailableCategories();
       const catIndex = Math.floor(seededRandom(seed) * catKeys.length);
       const randomCat = catKeys[catIndex];
       const words = PALABRAS[randomCat];
@@ -95,7 +96,7 @@ export function useGameEngine(difficulty = 'normal', useTimer = false) {
       setWord(words[wordIndex].toUpperCase());
       setCategory(`Reto Diario`);
     } else {
-      const { category, word } = getRandomWord(selectedCategory);
+      const { category, word } = getRandomWord(selectedCategory, stats.unlocks);
       setWord(word);
       setCategory(category);
     }
@@ -106,7 +107,7 @@ export function useGameEngine(difficulty = 'normal', useTimer = false) {
     setTimeLeft(TIMER_DURATION_SECONDS);
     setStatus('playing');
     setLastAction(null);
-  }, []);
+  }, [stats.unlocks]);
 
   useEffect(() => {
     localStorage.setItem('ahorcado_stats', JSON.stringify(stats));

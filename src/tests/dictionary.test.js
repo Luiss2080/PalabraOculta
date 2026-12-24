@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { PALABRAS, getRandomWord } from '../data/dictionary';
+import { PALABRAS, getAvailableCategories, getRandomWord } from '../data/dictionary';
 
 describe('dictionary data integrity', () => {
   test('every category has at least one non-empty, uppercase word', () => {
@@ -12,6 +12,23 @@ describe('dictionary data integrity', () => {
         expect(word).toBe(word.toUpperCase());
       });
     });
+  });
+});
+
+describe('purchasable categories', () => {
+  test('are only available after buying their unlock', () => {
+    expect(getAvailableCategories()).not.toContain('Películas');
+    expect(getAvailableCategories()).not.toContain('Videojuegos');
+    expect(getAvailableCategories(['cat_movies'])).toContain('Películas');
+    expect(getAvailableCategories(['cat_movies'])).not.toContain('Videojuegos');
+  });
+
+  test('a locked category is never played, a purchased one is', () => {
+    for (let i = 0; i < 50; i++) {
+      expect(getAvailableCategories()).toContain(getRandomWord().category);
+      expect(getAvailableCategories()).toContain(getRandomWord('Películas').category);
+    }
+    expect(getRandomWord('Películas', ['cat_movies']).category).toBe('Películas');
   });
 });
 
